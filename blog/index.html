@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Security Crossfire</title>
+<meta name="description" content="Field notes on initial access, threat intelligence and detection by Yashon Ochieng." />
+
+<link rel="canonical" href="https://securitycrossfire.github.io/blog/" />
+<meta property="og:site_name" content="Security Crossfire" />
+<meta property="og:title" content="Field notes on initial access and threat intelligence" />
+<meta property="og:description" content="Field notes on initial access, threat intelligence and detection by Yashon Ochieng." />
+<meta property="og:type" content="website" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f3ee" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0c0b" />
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/blog/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/blog/assets/logo-mark.svg">
+<link rel="stylesheet" href="/blog/assets/blog.css">
+<link rel="alternate" type="application/atom+xml" title="Security Crossfire" href="/blog/feed.xml">
+<script src="/blog/assets/blog.js" defer></script>
+</head>
+<body class="is-index">
+<a class="skip" href="#main">Skip to content</a>
+
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="https://securitycrossfire.github.io/" class="nav-logo">
+      <img src="/blog/assets/logo-mark.svg" alt="" width="30" height="30">
+      <span>Security Crossfire</span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="https://securitycrossfire.github.io/#about">About</a>
+      <a href="https://securitycrossfire.github.io/#work">Work</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="https://securitycrossfire.github.io/#contact">Connect</a>
+    </nav>
+    <a href="/blog/feed.xml" class="nav-cta">Subscribe</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-text">
+    <h1>Field notes on how attackers get in, <em>and how to catch them.</em></h1>
+    <p>Research on initial access brokers, exposed services and the markets that trade in them, written for SOC analysts and threat hunters.</p>
+    <div class="hero-actions">
+      
+      <a class="btn btn-ghost" href="/blog/feed.xml">Subscribe via RSS</a>
+    </div>
+  </div>
+  <div class="hero-art"><svg class="art" viewBox="0 0 560 520" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false"><path class="ln-m fade" style="--d:.9s" d="M80.8 348.1Q251.1 306.2 364.6 228.4" pathLength="1" stroke-dasharray="0.02 0.014"/><path class="ln-a draw" style="--d:0.00s" d="M413 -6.5C439.5 70.8 397 173.1 364.6 228.4M408.6 -7.3C436.2 70.3 395.9 172.9 364.6 228.4M404.2 -8C432.9 69.7 394.8 172.7 364.6 228.4M399.7 -8.7C429.5 69.1 393.7 172.5 364.6 228.4M395.3 -9.5C426.2 68.6 392.6 172.3 364.6 228.4" pathLength="1"/><path class="ln-a draw" style="--d:0.18s" d="M561.6 442.7C469.3 410.8 397.4 298 364.6 228.4M564.8 439.6C471.7 408.5 398.2 297.3 364.6 228.4M568 436.4C474.1 406.1 399.1 296.5 364.6 228.4M571.2 433.3C476.6 403.8 399.9 295.7 364.6 228.4M574.4 430.1C479 401.4 400.7 294.9 364.6 228.4" pathLength="1"/><path class="ln-a draw" style="--d:0.36s" d="M118.9 522.4C221 456.8 317.6 313.4 364.6 228.4M122.4 525.2C223.6 458.9 318.4 314.1 364.6 228.4M125.9 528C226.3 461 319.3 314.8 364.6 228.4M129.4 530.8C228.9 463.1 320.2 315.5 364.6 228.4M132.9 533.6C231.5 465.2 321.1 316.2 364.6 228.4" pathLength="1"/><g class="reticle">
+<path class="ln-k draw" d="M332.1 228.4a32.5 32.5 0 1 0 65 0a32.5 32.5 0 1 0 -65 0M327.8 228.4a36.9 36.9 0 1 0 73.8 0a36.9 36.9 0 1 0 -73.8 0M323.4 228.4a41.3 41.3 0 1 0 82.5 0a41.3 41.3 0 1 0 -82.5 0" pathLength="1"/>
+<path class="ln-m fade spin" d="M287.1 228.4a77.5 77.5 0 1 0 155 0a77.5 77.5 0 1 0 -155 0M284 228.4a80.6 80.6 0 1 0 161.3 0a80.6 80.6 0 1 0 -161.3 0" pathLength="1" stroke-dasharray="0.012 0.008" style="transform-origin:364.6px 228.4px"/>
+<path class="ln-k draw" d="M414.6 226.4L474.6 226.4M414.6 230.4L474.6 230.4M314.6 230.4L254.6 230.4M314.6 226.4L254.6 226.4M366.6 278.4L366.6 338.4M362.6 278.4L362.6 338.4M362.6 178.4L362.6 118.4M366.6 178.4L366.6 118.4" pathLength="1"/>
+<circle class="dot-a pop" cx="364.6" cy="228.4" r="5"/>
+</g></svg></div>
+</section>
+
+
+<p class="empty">The first post is being written. Subscribe via RSS to get it when it lands.</p>
+
+
+<section class="topics" aria-labelledby="topics-h" data-reveal>
+  <div class="topics-inner">
+    <h2 id="topics-h">What this blog covers</h2>
+    <div class="topic-grid">
+      
+      <article class="topic" data-cat="initial-access">
+        <div class="topic-art"><svg class="glyph" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path class="ln-k" d="M14 44V22a10 10 0 0 1 20 0v22M17.5 44V22.5a6.5 6.5 0 0 1 13 0V44"/><path class="ln-a" d="M2 33c8 0 12-1 19-1M2 36.5c8 0 12-1.5 19-4.5"/><path class="ln-a" d="M18 29l4 3-4 3"/></svg></div>
+        <h3>Initial access</h3>
+        <p>How attackers get the first foothold: exposed services, stolen sessions and the weaknesses that become entry points.</p>
+      </article>
+      
+      <article class="topic" data-cat="threat-intel">
+        <div class="topic-art"><svg class="glyph" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path class="ln-k" d="M6 42a18 18 0 0 1 36 0M12 42a12 12 0 0 1 24 0M18 42a6 6 0 0 1 12 0"/><path class="ln-a" d="M24 42L37 15M24 42l15.5-22"/><circle class="dot-a" cx="31" cy="25" r="1.8"/><circle class="dot-k" cx="15" cy="31" r="1.5"/></svg></div>
+        <h3>Threat intelligence</h3>
+        <p>Actors, campaigns and trends, written up as assessments with stated confidence and sources.</p>
+      </article>
+      
+      <article class="topic" data-cat="detection">
+        <div class="topic-art"><svg class="glyph" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path class="ln-k" d="M13 24a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M10.5 24a13.5 13.5 0 1 0 27 0a13.5 13.5 0 1 0 -27 0"/><path class="ln-a" d="M24 2v8M24 38v8M2 24h8M38 24h8"/><circle class="dot-a" cx="24" cy="24" r="2.2"/></svg></div>
+        <h3>Detection</h3>
+        <p>Hunts and queries a SOC can run today, with the reasoning behind each one.</p>
+      </article>
+      
+      <article class="topic" data-cat="dark-web">
+        <div class="topic-art"><svg class="glyph" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path class="ln-k" d="M24 6c-9 9-15 18-15 26a15 15 0 0 0 30 0c0-8-6-17-15-26z"/><path class="ln-k" d="M24 13c-6 7-10 13-10 19a10 10 0 0 0 20 0c0-6-4-12-10-19z"/><path class="ln-a" d="M24 20c-3 5-5 8-5 12a5 5 0 0 0 10 0c0-4-2-7-5-12z"/></svg></div>
+        <h3>Dark web</h3>
+        <p>The markets and brokers that trade access and data, studied in aggregate.</p>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-brand"><img src="/blog/assets/logo-mark.svg" alt="" width="26" height="26"> Security Crossfire</p>
+    <p class="foot-note">Research here uses aggregate data and never names affected organisations.</p>
+    <p class="foot-links"><a href="https://securitycrossfire.github.io/">Portfolio</a><a href="https://www.linkedin.com/in/yashon-ochieng-0872361b3/" rel="noopener">LinkedIn</a><a href="/blog/feed.xml">RSS</a><span>© 2026 Yashon Ochieng</span></p>
+  </div>
+</footer>
+</body>
+</html>
