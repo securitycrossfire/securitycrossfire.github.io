@@ -1,5 +1,24 @@
 // Security Crossfire blog: progress bar, table of contents tracking, copy buttons, category filter.
 (() => {
+  // Motion: sections rise into view and line art draws itself when it appears.
+  // CSS only hides things when <html> has the `js` class and motion is allowed.
+  const revealables = [...document.querySelectorAll("[data-reveal]")];
+  const artHosts = [...document.querySelectorAll(".hero-art, .brief-art, .featured-art, .label")];
+  const show = (el) => {
+    if (el.matches("[data-reveal]")) el.classList.add("is-in");
+    el.classList.add("is-drawn");
+    el.querySelectorAll(".featured-art, .label").forEach((a) => a.classList.add("is-drawn"));
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }),
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
+    );
+    [...revealables, ...artHosts].forEach((el) => io.observe(el));
+  } else {
+    [...revealables, ...artHosts].forEach(show);
+  }
+
   // Reading progress
   const bar = document.querySelector(".progress span");
   const prose = document.querySelector(".prose");
